@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My-Orders</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="header">
+    <a href="index.html"><i class="fas fa-mug-hot"></i>  COFFEE-LOVER</a>
+    <div class="header-right">
+      <a href="index.html">Home</a>
+      <a href="Order.html">Order</a>
+      <a href="About.html">My-Orders</a>
+      <a href="offers.html">About</a>
+      <a href="Register.html">Sign-up</a>
+      <a href="Login.html">Login</a>
+    </div>
+    <div class="search-container">
+      <input type="text" placeholder="Searching about Mycoffee..." id="searchInput" autocomplete="off">
+      <div id="suggestionsBox" class="suggestions-box"></div>
+  </div>
+  </div>
+
+  <div class="background-coffee"><img src="Caffeine_share.jpg" width="100%" height="105%"></div>
+
+  <div class="cart-page-container">
+    <div class="cart-header">
+      <h1><i class="fas fa-shopping-cart"></i> My Shopping Cart</h1>
+    </div>
+    
+    <div id="cartItemsContainer" class="cart-items-list">
+      </div>
+
+    <div class="cart-summary" id="cartSummary">
+      <div class="total-price">Total: <span id="totalAmount">$0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+  <div id="paymentModal" class="payment-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+        
+        <div class="modal-header">
+            <h2><i class="fas fa-lock"></i> Secure Checkout</h2>
+            <p>Complete your order by providing your payment details.</p>
+        </div>
+
+        <div class="payment-methods-icons">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-amex"></i>
+            <i class="fab fa-google-pay"></i>
+        </div>
+
+        <form id="checkoutForm" onsubmit="processFinalPayment(event)">
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Card Number</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-credit-card"></i>
+                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="16" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-row flex">
+                <div class="input-field">
+                    <label>Expiry Date</label>
+                    <input type="text" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="input-field">
+                    <label>CVV</label>
+                    <input type="password" placeholder="***" maxlength="3" required>
+                </div>
+            </div>
+
+            <div class="total-display">
+                <span>Total Amount:</span>
+                <span id="modalTotal">$0.00</span>
+            </div>
+
+            <button type="submit" class="confirm-payment-btn">Pay Now</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

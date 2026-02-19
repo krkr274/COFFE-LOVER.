@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="header">
+    <a href="index.html"><i class="fas fa-mug-hot"></i>  COFFEE-LOVER</a>
+       <div class="header-right">
+      <a href="index.html">Home</a>
+      <a href="Order.html">Order</a>
+      <a href="About.html">My-Orders</a>
+      <a href="offers.html">About</a>
+      <a href="Register.html">Sign-up</a>
+      <a href="Login.html">Login</a>
+    </div>
+    <div class="search-container">
+      <input type="text" placeholder="Searching about Mycoffee..." id="searchInput" autocomplete="off">
+      <div id="suggestionsBox" class="suggestions-box"></div>
+  </div>
+  </div>
+  <div class="background-coffee"><img src="Caffeine_share.jpg" width="100%" height="105%"></div>
+  <div class="Hot-coffee-container">
+    <div class="Hot-coffee"><p>☕ Hot Coffee Menu</p></div>
+  </div>
+
+  <div class="coffee-typess reveal">
+    <div class="coffe-type">
+      <img src="expresso.jpg" width="33%" height="33%">
+      <p>Espresso ➡️ Price:$2.50</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Espresso', '2.50', 'expresso.jpg')">Order now</button>
+      </div>
+    <div class="coffe-type ">
+      <img src="Latte.jpg" width="30%" height="20%">
+      <p>Latte ➡️ Price:$3.50</p>
+      
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Latte', '3.50', 'latte.jpg')">Order now</button>
+    </div>
+    <div  class="coffe-type ">
+      <img src="Cappuccino.jpg" width="30%" height="20%">
+      <p>Cappuccino ➡️ Price: $4.00</p>
+     
+     <!-- <a href="service.html"><button>Order now</button"></a> -->
+      <button onclick="addToCart('Cappuccino', '4.00', 'cappuccino.jpg')">Order now</button>
+    </div>
+  </div>
+  <div class="Hot-coffee-types">
+    <div class="coffe-type ">
+      <img src="images.jpg" width="33%" height="33%">
+      <p>Americano ➡️ Price:$5</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Americano', '5.00', 'images.jpg')">Order now</button>
+    </div>
+    <div class="coffe-type">
+      <img src="9.jpg" width="33%" height="33%">
+      <p>Mocha ➡️ Price:$7.50</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Mosha', '7.50', '9.jpg')">Order now</button>
+    </div>
+  </div>
+  <div class="cold-coffee-container">
+    <div class="cold-coffee"><p> 🧊 Cold Coffee Menu</p></div>
+  </div>
+
+  <div class="cold-coffee-types">
+    <div class="coffe-type">
+      <img src="iced-mocha-coffee-03.jpg" width="33%" height="33%">
+      <p>Iced Mocha Coffee ➡️ $9</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Iced-Mocha', '9.00', 'iced-mocha-coffee-03.jpg')">Order now</button>
+    </div>
+    <div class="coffe-type">
+      <img src="ice.latte.jpg" width="33%" height="33%">
+      <p>Iced Latte ➡️ Price:$8</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Iced-Latte', '8.00', 'ice.latte.jpg')">Order now</button>
+    </div>
+    <div class="coffe-type">
+      <img src="frabe.jpg" width="33%" height="33%">
+      <p>Frappe ➡️ Price:$10</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Frappe', '10.00', 'frabe.jpg')">Order now</button>
+    </div>
+    <div class="coffe-type">
+      <img src="frabiccino.jpg" width="33%" height="33%">
+      <p>Frappuccino ➡️ $14</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('Frappuccino', '14.00', 'frabiccino.jpg')">Order now</button>
+    </div>
+    <div class="coffe-type">
+      <img src="iced-coca.jpg" width="33%" height="33%">
+      <p>Iced-Coca ➡️ $11</p>
+      <!-- <a href="service.html"><button>Order now</button"></a> -->
+        <button onclick="addToCart('iced-coca', '11.00', 'iced-coca.jpg')">Order now</button>
+    </div>
+  </div>  
+  <!-- ///////////////////////////////////////////////////////////////////////////////////// -->
+  <div id="addonsModal" class="modal-overlay" style="display: none;">
+    <div class="addons-modal">
+      <div class="modal-header-custom">
+          <h3><i class="fas fa-magic"></i> Customize Your Drink</h3>
+          <p>Would you like to add extra flavors?</p>
+      </div>
+      
+      <div class="addons-grid">
+        <label class="addon-option">
+            <input type="checkbox" value="White Chocolate" data-price="1.00">
+            <span>White Chocolate (+$1.00)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Pistachio Sauce" data-price="1.50">
+            <span>Pistachio Sauce (+$1.50)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Extra Ice" data-price="0.50">
+            <span>Extra Ice (+$0.50)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Caramel Syrup" data-price="0.75">
+            <span>Caramel Syrup (+$0.75)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Whipped Cream" data-price="0.50">
+            <span>Whipped Cream (+$0.50)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Hazelnut Syrup" data-price="0.75">
+            <span>Hazelnut Syrup (+$0.75)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Oat Milk" data-price="1.00">
+            <span>Oat Milk (+$1.00)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Espresso Shot" data-price="1.25">
+            <span>Extra Shot (+$1.25)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Vanilla Syrup" data-price="0.75">
+            <span>Vanilla Syrup (+$0.75)</span>
+        </label>
+        <label class="addon-option">
+            <input type="checkbox" value="Cinnamon" data-price="0.00">
+            <span>Cinnamon (Free)</span>
+        </label>
+      </div>
+  
+      <div class="modal-buttons">
+        <button class="btn-skip" onclick="finalizeOrder(false)">No Thanks</button>
+        <button class="btn-confirm" onclick="finalizeOrder(true)">Add & Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
